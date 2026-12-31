@@ -31,6 +31,12 @@ Check the log afterwards:
 
 sqlite3 procwatch.db 'select kind, pid, at from events order by id desc limit 5'
 
+## Exit codes
+
+- `0` the watcher stopped without spending its restart budget
+- `2` arguments were rejected by argparse
+- `3` the restart budget is exhausted; the process is left alone after that
+
 ## Caveats
 
 - PIDs get reused, so a stale file can point at an unrelated live process
